@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل Cat ET الشامل: المعايرة، الأعطال، والإعدادات - CAT 980H (JMS)</title>
+    <style>
+        :root {
+            --cat-yellow: #FFCD11;
+            --cat-dark: #181818;
+            --cat-gray: #2D2D2D;
+            --bg-light: #F4F5F7;
+            --border-color: #DCDFE4;
+            --success: #10B981;
+            --danger: #EF4444;
+            --warning: #F59E0B;
+            --info: #2563EB;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: #1F2937;
+            line-height: 1.55;
+        }
+
+        /* شريط الأدوات التفاعلي (يختفي عند الطباعة) */
+        .toolbar {
+            background: var(--cat-dark);
+            color: #fff;
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 4px solid var(--cat-yellow);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .toolbar h1 {
+            font-size: 1.05rem;
+            color: var(--cat-yellow);
+        }
+
+        .toolbar-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            background: var(--cat-yellow);
+            color: var(--cat-dark);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background: #e5b700;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #fff;
+            border: 1px solid #666;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--cat-yellow);
+            color: var(--cat-yellow);
+        }
+
+        /* حاوية صفحات الكتاب */
+        .book-container {
+            max-width: 210mm;
+            margin: 20px auto;
+        }
+
+        .page {
+            background: #fff;
+            width: 210mm;
+            min-height: 297mm;
+            padding: 16mm 15mm;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: relative;
+            border-top: 8px solid var(--cat-dark);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid var(--cat-yellow);
+            padding-bottom: 8px;
+            margin-bottom: 14px;
+        }
+
+        .cat-badge {
+            background: var(--cat-dark);
+            color: var(--cat-yellow);
+            padding: 4px 12px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        .doc-ref {
+            font-size: 0.82rem;
+            color: #4B5563;
+            font-weight: bold;
+        }
+
+        .page-footer {
+            border-top: 1px solid var(--border-color);
+            padding-top: 6px;
+            margin-top: 14px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            color: #6B7280;
+        }
+
+        /* البانر الرئيسي */
+        .cover-hero {
+            background: linear-gradient(135deg, var(--cat-dark) 0%, #2b2b2b 100%);
+            color: #fff;
+            padding: 22px 26px;
+            border-radius: 8px;
+            border-right: 10px solid var(--cat-yellow);
+            margin-bottom: 16px;
+        }
+
+        .cover-hero h2 {
+            color: var(--cat-yellow);
+            font-size: 1.55rem;
+            margin-bottom: 6px;
+        }
+
+        .cover-hero p {
+            color: #E5E7EB;
+            font-size: 0.98rem;
+        }
+
+        /* شبكة البطاقات */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .card {
+            background: #F9FAFB;
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--cat-yellow);
+            padding: 10px 12px;
+            border-radius: 6px;
+        }
+
+        .card span.lbl {
+            display: block;
+            font-size: 0.78rem;
+            color: #6B7280;
+        }
+
+        .card strong.val {
+            font-size: 1rem;
+            color: var(--cat-dark);
+            font-family: monospace, sans-serif;
+        }
+
+        h3.section-title {
+            background: var(--cat-dark);
+            color: #fff;
+            padding: 7px 14px;
+            border-right: 6px solid var(--cat-yellow);
+            font-size: 1.05rem;
+            margin: 12px 0 10px 0;
+            border-radius: 4px;
+        }
+
+        /* الجداول */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 14px;
+            font-size: 0.86rem;
+        }
+
+        th {
+            background: var(--cat-gray);
+            color: var(--cat-yellow);
+            padding: 8px 6px;
+            text-align: center;
+            border: 1px solid #444;
+        }
+
+        td {
+            padding: 7px 6px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        td.text-right {
+            text-align: right;
+            padding-right: 10px;
+        }
+
+        tr:nth-child(even) {
+            background: #F9FAFB;
+        }
+
+        code {
+            background: #EEF2FF;
+            color: #1E40AF;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        /* صناديق التنبيه */
+        .alert-box {
+            background: #FFFBEB;
+            border: 1px solid #F59E0B;
+            border-right: 6px solid #F59E0B;
+            padding: 10px 14px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            font-size: 0.88rem;
+        }
+
+        .alert-danger {
+            background: #FEF2F2;
+            border-color: #EF4444;
+            border-right-color: #EF4444;
+        }
+
+        .alert-info {
+            background: #EFF6FF;
+            border-color: #3B82F6;
+            border-right-color: #3B82F6;
+        }
+
+        /* مسار قوائم Cat ET */
+        .et-path {
+            background: #1F2937;
+            color: #F9FAFB;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-family: monospace, sans-serif;
+            font-size: 0.9rem;
+            direction: ltr;
+            text-align: left;
+            margin-bottom: 10px;
+            border-left: 5px solid var(--cat-yellow);
+        }
+
+        .et-path span {
+            color: var(--cat-yellow);
+            font-weight: bold;
+        }
+
+        /* قائمة الفحص التفاعلية */
+        .checklist {
+            list-style: none;
+            margin-bottom: 12px;
+        }
+
+        .checklist li {
+            padding: 7px 12px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 6px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            background: #fff;
+            font-size: 0.88rem;
+        }
+
+        .checklist li:hover {
+            background: #F9FAFB;
+        }
+
+        .checklist input[type="checkbox"] {
+            width: 17px;
+            height: 17px;
+            accent-color: var(--cat-dark);
+        }
+
+        .checked-item {
+            text-decoration: line-through;
+            color: #6B7280;
+            background: #F3F4F6 !important;
+        }
+
+        /* أداة فك الأكواد التفاعلية */
+        .decoder-panel {
+            background: #181818;
+            color: #fff;
+            padding: 14px;
+            border-radius: 8px;
+            border: 2px solid var(--cat-yellow);
+            margin-top: 8px;
+        }
+
+        .decoder-controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+
+        .decoder-controls select {
+            flex: 1;
+            min-width: 180px;
+            padding: 7px;
+            border-radius: 5px;
+            border: none;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        .decoder-result {
+            margin-top: 10px;
+            background: #2D2D2D;
+            padding: 10px;
+            border-radius: 6px;
+            border-right: 4px solid var(--cat-yellow);
+            font-size: 0.88rem;
+        }
+
+        /* إعدادات الطباعة */
+        @media print {
+            body {
+                background: #fff;
+            }
+            .toolbar, .no-print {
+                display: none !important;
+            }
+            .book-container {
+                margin: 0;
+                width: 100%;
+                max-width: 100%;
+            }
+            .page {
+                margin: 0;
+                box-shadow: none;
+                page-break-after: always;
+                break-after: page;
+                min-height: 296mm;
+            }
+            .page:last-child {
+                page-break-after: auto;
+                break-after: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شريط التحكم العلوي -->
+    <div class="toolbar no-print">
+        <h1>💻 دليل Cat ET الميداني الشامل | معايرة وأعطال وإعدادات CAT 980H (JMS)</h1>
+        <div class="toolbar-actions">
+            <button class="btn btn-outline" onclick="resetAll()">إعادة ضبط الشروط</button>
+            <button class="btn" onclick="window.print()">🖨️ حفظ كملف PDF / طباعة</button>
+        </div>
+    </div>
+
+    <div class="book-container">
+
+        <!-- ==================== الصفحة 1: الاتصال، الشروط المسبقة، ومعايرة الجربوكس ==================== -->
+        <div class="page">
+            <div>
+                <div class="page-header">
+                    <span class="cat-badge">CAT® ELECTRONIC TECHNICIAN (ET) GUIDE</span>
+                    <span class="doc-ref">المرجع: RENR8682-05 / RENR8666 | صفحة 1 من 4</span>
+                </div>
+
+                <div class="cover-hero">
+                    <h2>الدليل العملي الشامل لبرنامج Cat ET (المعايرة، الأعطال، والإعدادات)</h2>
+                    <p>خطوات التشغيل الميداني لوحدة تحكم الجربوكس (Transmission ECM - MID 081) على لودر CAT 980H</p>
+                </div>
+
+                <div class="grid-3">
+                    <div class="card">
+                        <span class="lbl">فيشة الفحص داخل الكابينة</span>
+                        <strong class="val">CONN 26 (9-Pin Deutsch)</strong>
+                    </div>
+                    <div class="card">
+                        <span class="lbl">موقع فيشة الفحص</span>
+                        <strong class="val">موقع 15 (أسفل التابلوه/العمود)</strong>
+                    </div>
+                    <div class="card">
+                        <span class="lbl">بروتوكول الاتصال</span>
+                        <strong class="val">Cat Data Link (944/945) & CAN</strong>
+                    </div>
+                </div>
+
+                <h3 class="section-title">1. الشروط الإلزامية قبل بدء معايرة الجربوكس (Pre-Calibration Checklist)</h3>
+                <p style="font-size: 0.88rem; margin-bottom: 8px;">
+                    <strong>ملاحظة هامة:</strong> إذا لم يتحقق شرط واحد من الشروط التالية، سيقوم برنامج <strong>Cat ET</strong> بإيقاف المعايرة فوراً وإظهار رسالة <em>"Calibration Aborted"</em>:
+                </p>
+
+                <ul class="checklist" id="calChecklist">
+                    <li onclick="toggleCheck(this)">
+                        <input type="checkbox">
+                        <span><strong>1. عدم وجود أعطال نشطة (Active Codes):</strong> ادخل على <code>Diagnostics > Active Diagnostic Codes</code> وتأكد أن القائمة فارغة تماماً من أي كود خاص بالجربوكس (MID 081) أو المحرك (MID 036).</span>
+                    </li>
+                    <li onclick="toggleCheck(this)">
+                        <input type="checkbox">
+                        <span><strong>2. درجة حرارة زيت الجربوكس:</strong> يجب أن تكون بين <strong>60°C و 80°C</strong> (تُقرأ من <code>Status > Transmission Oil Temp</code>). إذا كان الزيت بارداً فلن تكتمل المعايرة.</span>
+                    </li>
+                    <li onclick="toggleCheck(this)">
+                        <input type="checkbox">
+                        <span><strong>3. وضع فرامل اليد والعتلة:</strong> فرامل اليد <strong>مشدودة (Parking Brake ON)</strong>، وعصا الغيارات في وضع الحياد <strong>(Neutral)</strong>، والمعدة على أرض مستوية تماماً.</span>
+                    </li>
+                    <li onclick="toggleCheck(this)">
+                        <input type="checkbox">
+                        <span><strong>4. سرعة دوران المحرك (Engine RPM):</strong> يجب أن يكون المحرك دائراً على سرعة السلانسيه المنخفضة <strong>(Low Idle: ~700 - 800 RPM)</strong> وبدون لمس دواسة البنزين أو الفرامل.</span>
+                    </li>
+                    <li onclick="toggleCheck(this)">
+                        <input type="checkbox">
+                        <span><strong>5. أمان الموقع:</strong> تأكد من عدم وجود أي شخص حول المعدة أو بين مفاصل الشاسيه، لأن الكلتشات ستتعشق لحظياً أثناء الاختبار.</span>
+                    </li>
+                </ul>
+
+                <h3 class="section-title">2. خطوات تنفيذ معايرة الكلتشات (Transmission Fill Calibration) عبر Cat ET</h3>
+                <div class="et-path">
+                    Service <span>&gt;</span> Calibrations <span>&gt;</span> Transmission Clutch Engagement Pressure Calibration
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>المرحلة</th>
+                            <th>الإجراء المطلوب على شاشة Cat ET</th>
+                            <th>ما يحدث داخل الجربوكس</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>الخطوة 1</strong></td>
+                            <td class="text-right">اختر وحدة التحكم <strong>Transmission 980H (MID 081)</strong> ثم افتح قائمة <code>Service > Calibrations</code>.</td>
+                            <td>تهيئة الاتصال المباشر مع كنترول الفتيس.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>الخطوة 2</strong></td>
+                            <td class="text-right">اختر <strong>Transmission Fill Calibration</strong> (معايرة زمن وضغط ملء الكلتشات) واضغط <strong>Next / Begin</strong>.</td>
+                            <td>يقوم البرنامج بفحص شروط الحرارة والـ RPM وفرامل اليد تلقائياً.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>الخطوة 3</strong></td>
+                            <td class="text-right">اتبع التعليمات على الشاشة ولا تلمس أي دواسة أو عصا أثناء العد التصاعدي للنسبة المئوية.</td>
+                            <td>يقوم الكنترول بإرسال نبضات تيار تدريجية لكل كويل (من 1 إلى 6) ومراقبة حساس سرعة الخرج (Output Speed) لمعرفة لحظة تلامس الكلتش بدقة.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>الخطوة 4</strong></td>
+                            <td class="text-right">عند ظهور رسالة <strong>"Calibration Successful"</strong>، اضغط Finish، ثم أطفئ الكونتاكت (Key Off) لمدة <strong>15 ثانية</strong>.</td>
+                            <td>حفظ قيم المعايرة الجديدة داخل الذاكرة الدائمة (EEPROM) للكنترول.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="alert-box alert-info">
+                    <strong>💡 متى يجب عمل معايرة (Calibration)؟</strong>
+                    تُجرى المعايرة إلزامياً في الحالات التالية: (1) استبدال كويل أو أكثر من كويلات الجربوكس الـ 6، (2) فك أو توضيب مجموعة بلوف الجربوكس أو الجربوكس نفسه، (3) استبدال وحدة التحكم (Transmission ECM) أو تحديث السوفت وير، (4) وجود "نتعة" قوية أو تأخير ملحوظ عند النقل بين الغيارات.
+                </div>
+            </div>
+
+            <div class="page-footer">
+                <span>دليل Cat ET الميداني | CAT 980H (JMS05908)</span>
+                <span>صفحة 1 / 4</span>
+            </div>
+        </div>
+
+        <!-- ==================== الصفحة 2: اختبارات التشغيل المباشرة وقراءات الحساسات ==================== -->
+        <div class="page">
+            <div>
+                <div class="page-header">
+                    <span class="cat-badge">ACTIVE TESTS & STATUS MONITORING</span>
+                    <span class="doc-ref">المرجع: RENR8682-05 / RENR8666 | صفحة 2 من 4</span>
+                </div>
+
+                <h3 class="section-title">3. اختبارات الفحص المباشر للكويلات (Override Tests) بدون فك الضفيرة</h3>
+                <p style="font-size: 0.88rem; margin-bottom: 8px;">
+                    قبل أو بعد المعايرة، يمكنك اختبار استجابة كل كويل منفرداً من داخل برنامج <strong>Cat ET</strong> للتأكد من أن أمر الكنترول يصل إلى الكويل وأن البلف يتحرك ميكانيكياً:
+                </p>
+                <div class="et-path">
+                    Diagnostics <span>&gt;</span> Diagnostic Tests <span>&gt;</span> Override Parameters
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>اسم الاختبار في Cat ET</th>
+                            <th>الكويل المستهدف</th>
+                            <th>السلك</th>
+                            <th>طريقة الاختبار والنتيجة السليمة</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>Reverse Clutch Solenoid Override</code></td>
+                            <td>Clutch 1 (Reverse)</td>
+                            <td>751-GN</td>
+                            <td class="text-right">ارفع النسبة تدريجياً من 0% إلى 100%؛ يجب أن تسمع صوت طقطقة البلف وتلاحظ تغير تيار الكويل في الشاشة دون ظهور كود <code>FMI 05</code> أو <code>06</code>.</td>
+                        </tr>
+                        <tr>
+                            <td><code>Forward Clutch Solenoid Override</code></td>
+                            <td>Clutch 2 (Forward)</td>
+                            <td>752-YL</td>
+                            <td class="text-right">يختبر كويل الاتجاه الأمامي. تأكد أن التيار الفعلي (Actual Current) يطابق التيار المطلوب (Desired Current).</td>
+                        </tr>
+                        <tr>
+                            <td><code>Fourth Clutch Solenoid Override</code></td>
+                            <td>Clutch 3 (4th Gear)</td>
+                            <td>754-BU</td>
+                            <td class="text-right">يختبر كويل السرعة الرابعة.</td>
+                        </tr>
+                        <tr>
+                            <td><code>Third Clutch Solenoid Override</code></td>
+                            <td>Clutch 4 (3rd Gear)</td>
+                            <td>755-OR</td>
+                            <td class="text-right">يختبر كويل السرعة الثالثة.</td>
+                        </tr>
+                        <tr>
+                            <td><code>Second Clutch Solenoid Override</code></td>
+                            <td>Clutch 5 (2nd Gear)</td>
+                            <td>900-PU</td>
+                            <td class="text-right">يختبر كويل السرعة الثانية.</td>
+                        </tr>
+                        <tr>
+                            <td><code>First Clutch Solenoid Override</code></td>
+                            <td>Clutch 6 (1st Gear)</td>
+                            <td>901-WH</td>
+                            <td class="text-right">يختبر كويل السرعة الأولى.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 class="section-title">4. شاشة المراقبة الحية (Status Groups) - القيم القياسية السليمة</h3>
+                <p style="font-size: 0.88rem; margin-bottom: 8px;">
+                    افتح قائمة <code>Information > Status</code> لمراقبة الحساسات التي يعتمد عليها الجربوكس في التعشيق والمعايرة:
+                </p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>البند في شاشة Status</th>
+                            <th>القيمة القياسية السليمة</th>
+                            <th>تأثير الخلل على الجربوكس</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>System Battery Voltage</strong></td>
+                            <td><code>24.0V - 28.5V</code></td>
+                            <td class="text-right">انخفاض الفولت عن 22V يسبب ضعف تيار الكويلات وتوقف التعشيق (CID 0168).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Transmission Oil Temperature</strong></td>
+                            <td><code>60°C - 95°C</code> (أثناء العمل)</td>
+                            <td class="text-right">قراءة خاطئة (مثل -40°C أو +150°C) تمنع المعايرة وتدل على تلف حساس <code>CID 0177</code>.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Transmission Input Speed</strong></td>
+                            <td>يساوي سرعة المحرك (في وضع N)</td>
+                            <td class="text-right">إذا قرأ 0 والماكينة دائرة، فالحساس تالف (<code>CID 0672</code>) ولن يكتمل التعشيق.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Transmission Output Speed 1 & 2</strong></td>
+                            <td><code>0 RPM</code> عند التوقف التام</td>
+                            <td class="text-right">أي قراءة وهمية والمعدة واقفة تمنع المعايرة فوراً (<code>CID 0585 / 0673</code>).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Left Brake Pedal Position</strong></td>
+                            <td><code>0%</code> (غير مضغوط)</td>
+                            <td class="text-right">الدواسة اليسرى تعمل كـ Neutralizer (فصل حركة). إذا كانت معلقة على 100% فلن تتحرك المعدة!</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Parking Brake Switch</strong></td>
+                            <td><code>ON</code> (مشدود) / <code>OFF</code> (محرر)</td>
+                            <td class="text-right">إذا كان السويتش تالفاً (<code>CID 0070</code>) سيبقى الجربوكس في وضع الحياد للأمان.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="alert-box alert-danger">
+                    <strong>⚠️ سر ميداني مهم (فحص دواسة الفرامل اليسرى - Neutralizer):</strong>
+                    كثيراً ما يظن الفني أن الجربوكس لا يعشق بعد تركيب الكويلات، ويكون السبب أن <strong>حساس دواسة الفرامل اليسرى (Left Brake Pedal Sensor - CID 0746)</strong> معلق أو غير معاير، فيعطي إشارة للكنترول بفصل الحركة! تأكد من قراءته في شاشة Status أو قم بمعايرته من <code>Calibrations > Left Brake Pedal Sensor Calibration</code>.
+                </div>
+            </div>
+
+            <div class="page-footer">
+                <span>دليل Cat ET الميداني | CAT 980H (JMS05908)</span>
+                <span>صفحة 2 / 4</span>
+            </div>
+        </div>
+
+        <!-- ==================== الصفحة 3: جدول أكواد أعطال الجربوكس الكامل (MID 081) ==================== -->
+        <div class="page">
+            <div>
+                <div class="page-header">
+                    <span class="cat-badge">DIAGNOSTIC TROUBLE CODES (MID 081)</span>
+                    <span class="doc-ref">المرجع: RENR8682-05 (صفحة 8 و 9 بالكتالوج) | صفحة 3 من 4</span>
+                </div>
+
+                <h3 class="section-title">5. جدول أكواد أعطال وحدة تحكم الجربوكس (Transmission ECM - MID 081)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>كود CID</th>
+                            <th>اسم المكون (Component)</th>
+                            <th>الأسلاك المرتبطة</th>
+                            <th>التشخيص والحل العملي</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>CID 1401</code></td>
+                            <td>Reverse Solenoid (Clutch 1)</td>
+                            <td>751-GN / 975-WH</td>
+                            <td class="text-right">فحص فيشة الكويل 1، مقاومة الكويل ($8.7\ \Omega$)، واستمرارية السلك حتى CONN 4.</td>
+                        </tr>
+                        <tr>
+                            <td><code>CID 1402</code></td>
+                            <td>Forward Solenoid (Clutch 2)</td>
+                            <td>752-YL / 975-WH</td>
+                            <td class="text-right">فحص فيشة الكويل 2، مقاومة الكويل، وعدم وجود شورت مع الشاسيه.</td>
+                        </tr>
+                        <tr>
+                            <td><code>CID 1403</code></td>
+                            <td>Fourth Speed Clutch (Clutch 3)</td>
+                            <td>754-BU / 975-WH</td>
+                            <td class="text-right">فحص فيشة الكويل 3 ومسار السلك الأزرق 754.</td>
+                        </tr>
+                        <tr>
+                            <td><code>CID 1404</code></td>
+                            <td>Third Speed Clutch (Clutch 4)</td>
+                            <td>755-OR / 975-WH</td>
+                            <td class="text-right">فحص فيشة الكويل 4 ومسار السلك البرتقالي 755.</td>
+                        </tr>
+                        <tr>
+                            <td><code>CID 1405</code></td>
+                            <td>Second Speed Clutch (Clutch 5)</td>
+                            <td>900-PU / 975-WH</td>
+                            <td class="text-right">فحص فيشة الكويل 5 ومسار السلك البنفسجي 900.</td>
+                        </tr>
+                        <tr>
+                            <td><code>CID 1406</code></td>
+                            <td>First Speed Clutch (Clutch 6)</td>
+                            <td>901-WH / 975-WH</td>
+                            <td class="text-right">فحص فيشة الكويل 6 والتأكد من عدم عكس السلك الأبيض 901 مع 975.</td>
+                        </tr>
+                        <tr>
+                            <td><code>CID 0177</code></td>
+                            <td>Transmission Oil Temp Sensor</td>
+                            <td>K977-PK / 962-OR</td>
+                            <td class="text-right">حساس حرارة زيت الجربوكس (موقع 24). تلفه يوقف المعايرة.</td>
+                        </tr>
+                        <tr>
+                            <td><code>CID 0585</code></td>
+                            <td>Trans. Output Speed Sensor 1</td>
+                            <td>E900-WH / E901-GN</td>
+                            <td class="text-right">حساس سرعة الخرج 1 (موقع 23). تأكد من نظافة رأس الحساس وخلوصه.</td>
+                        </tr>
+                        <tr>
+                            <td><code>CID 0673</code></td>
+                            <td>Trans. Output Speed Sensor 2</td>
+                            <td>E906-OR / E907-GY</td>
+                            <td class="text-right">حساس سرعة الخرج 2 (موقع 23).</td>
+                        </tr>
+                        <tr>
+                            <td><code>CID 0672</code></td>
+                            <td>Trans. Input Speed Sensor</td>
+                            <td>E908-BR / E909-WH</td>
+                            <td class="text-right">حساس سرعة الدخل (موقع 23).</td>
+                        </tr>
+                        <tr>
+                            <td><code>CID 0621 / 0622</code></td>
+                            <td>Downshift / Upshift Switch</td>
+                            <td>G760 / G761 / G762 / G768</td>
+                            <td class="text-right">مفاتيح تغيير السرعات على عصا الفتيس أو الجويستيك.</td>
+                        </tr>
+                        <tr>
+                            <td><code>CID 0623</code></td>
+                            <td>Directional Switch (F-N-R)</td>
+                            <td>G750 / G755 / G763</td>
+                            <td class="text-right">سويتش الاتجاه (أمام / حياد / خلف). يسبب عدم تحرك المعدة إذا تعطل.</td>
+                        </tr>
+                        <tr>
+                            <td><code>CID 0070</code></td>
+                            <td>Parking Brake Switch</td>
+                            <td>G764-PK / 419-YL</td>
+                            <td class="text-right">سويتش فرامل اليد.</td>
+                        </tr>
+                        <tr>
+                            <td><code>CID 0363 / 0149</code></td>
+                            <td>Ride Control Solenoid 1 & 2</td>
+                            <td>976-OR / N939-GN</td>
+                            <td class="text-right">كويلات نظام مانع الاهتزاز (Ride Control - موقع 30).</td>
+                        </tr>
+                        <tr>
+                            <td><code>CID 1584</code></td>
+                            <td>Axle Oil Cooler Clutch Solenoid</td>
+                            <td>P739-BU</td>
+                            <td class="text-right">كويل تبريد زيت الدفرنس (موقع 27).</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- أداة فك الأكواد التفاعلية -->
+                <div class="decoder-panel no-print">
+                    <strong>🔍 محلل الأعطال الفوري (اختر CID و FMI كما يظهر في Cat ET):</strong>
+                    <div class="decoder-controls">
+                        <select id="cidSelect" onchange="decodeFault()">
+                            <option value="1401">CID 1401 - كويل الخلف (Reverse - 751-GN)</option>
+                            <option value="1402">CID 1402 - كويل الأمام (Forward - 752-YL)</option>
+                            <option value="1403">CID 1403 - كويل الرابع (4th - 754-BU)</option>
+                            <option value="1404">CID 1404 - كويل الثالث (3rd - 755-OR)</option>
+                            <option value="1405">CID 1405 - كويل الثاني (2nd - 900-PU)</option>
+                            <option value="1406">CID 1406 - كويل الأول (1st - 901-WH)</option>
+                            <option value="0177">CID 0177 - حساس حرارة زيت الجربوكس</option>
+                            <option value="0623">CID 0623 - سويتش الاتجاه (F-N-R)</option>
+                            <option value="0585">CID 0585 - حساس سرعة الخرج (Output Speed)</option>
+                        </select>
+                        <select id="fmiSelect" onchange="decodeFault()">
+                            <option value="03">FMI 03 - فولت مرتفع / شورت كهرباء (+24V)</option>
+                            <option value="05">FMI 05 - دائرة مفتوحة / تيار منخفض (Open Circuit)</option>
+                            <option value="06">FMI 06 - شورت أرضي / تيار مرتفع (Grounded)</option>
+                            <option value="02">FMI 02 - إشارة متقطعة / غير صحيحة</option>
+                            <option value="08">FMI 08 - تردد غير طبيعي (خاص بالحساسات)</option>
+                            <option value="13">FMI 13 - خارج المعايرة (Out of Calibration)</option>
+                        </select>
+                    </div>
+                    <div class="decoder-result" id="faultOutput">
+                        <strong>التشخيص الفوري:</strong> كويل الخلف (751-GN) به تلامس مع خط كهرباء +24V أو تلف في دائرة الكنترول. افصل فيشة الكويل؛ إذا تحول الكود إلى FMI 05 فالمشكلة في الضفيرة وليس الكويل.
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-footer">
+                <span>دليل Cat ET الميداني | CAT 980H (JMS05908)</span>
+                <span>صفحة 3 / 4</span>
+            </div>
+        </div>
+
+        <!-- ==================== الصفحة 4: إعدادات الكونفيجريشن (Configurations) وطريقة مسح الأعطال ==================== -->
+        <div class="page">
+            <div>
+                <div class="page-header">
+                    <span class="cat-badge">ECM CONFIGURATIONS & TROUBLESHOOTING</span>
+                    <span class="doc-ref">المرجع: RENR8682-05 / RENR8666 | صفحة 4 من 4</span>
+                </div>
+
+                <h3 class="section-title">6. إعدادات وحدة التحكم الهامة (Configuration Parameters) في Cat ET</h3>
+                <p style="font-size: 0.88rem; margin-bottom: 8px;">
+                    افتح قائمة <code>Service > Configuration</code> لمراجعة وضبط إعدادات الجربوكس (خاصة عند تغيير كنترول أو تعديل نظام النقل):
+                </p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>الإعداد (Parameter)</th>
+                            <th>الخيارات المتاحة</th>
+                            <th>الوظيفة والتوصية الميدانية</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Maximum Forward Gear</strong><br>(أقصى غيار أمامي)</td>
+                            <td><code>1st / 2nd / 3rd / 4th</code></td>
+                            <td class="text-right">يحدد أعلى غيار مسموح للمعدة الوصول إليه للأمام (الوضع القياسي: <strong>4th</strong>). إذا كان مضبوطاً على 2nd فلن تعشق المعدة 3 أو 4.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Maximum Reverse Gear</strong><br>(أقصى غيار خلفي)</td>
+                            <td><code>1st / 2nd / 3rd / 4th</code></td>
+                            <td class="text-right">يحدد أعلى غيار للرجوع للخلف (الوضع القياسي: <strong>4th</strong> أو <strong>3rd</strong> حسب ظروف الموقع).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Transmission Neutralizer Enable</strong><br>(تفعيل فصل الحركة مع الفرامل)</td>
+                            <td><code>Enabled / Disabled</code></td>
+                            <td class="text-right">تفعيل فصل الجربوكس عند الضغط على دواسة الفرامل اليسرى (مفيد أثناء تحميل الباكت لرفع سرعة الهيدروليك).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ride Control Activation Speed</strong><br>(سرعة تفعيل مانع الاهتزاز)</td>
+                            <td><code>5 - 15 km/h</code></td>
+                            <td class="text-right">السرعة التي يعمل عندها نظام Ride Control أوتوماتيكياً لحماية المعدة أثناء السير بالحمولة.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Axle Oil Cooler Installation</strong><br>(تبريد زيت المحاور)</td>
+                            <td><code>Installed / Not Installed</code></td>
+                            <td class="text-right">يجب أن يطابق تجهيز المعدة الفعلي لتجنب ظهور كود <code>CID 1584</code>.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 class="section-title">7. الفرق بين الأعطال النشطة (Active) والمسجلة (Logged) وكيفية مسحها</h3>
+                <div class="grid-2">
+                    <div class="card" style="border-top-color: #EF4444;">
+                        <span class="lbl">الأعطال النشطة (Active Diagnostic Codes)</span>
+                        <p style="font-size: 0.85rem; margin-top: 5px;">
+                            هي الأعطال <strong>الموجودة حالياً</strong> في اللحظة الراهنة (مثل فيشة مفصولة أو كويل محروق). <strong>لا يمكن مسحها</strong> بالضغط على زر Clear إلا بعد إصلاح السبب الفعلي، وعند إصلاحه تختفي تلقائياً من هذه القائمة وتنتقل إلى قائمة Logged.
+                        </p>
+                    </div>
+                    <div class="card" style="border-top-color: #10B981;">
+                        <span class="lbl">الأعطال المسجلة (Logged Diagnostic Codes)</span>
+                        <p style="font-size: 0.85rem; margin-top: 5px;">
+                            هي سجل تاريخي للأعطال التي <strong>حدثت سابقاً وتم إصلاحها</strong> (أو حدثت أثناء فصل الفيش والكونتاكت مفتوح). بعد التأكد من خلو قائمة Active، ادخل على <code>Diagnostics > Logged Diagnostic Codes</code> واضغط <strong>Clear</strong> لتنظيف ذاكرة الكنترول.
+                        </p>
+                    </div>
+                </div>
+
+                <h3 class="section-title">8. خطة الإنقاذ السريع في الموقع (إذا لم تتحرك المعدة بعد التركيب)</h3>
+                <div class="alert-box">
+                    <strong>اتبع هذا التسلسل المنطقي في 3 دقائق:</strong><br>
+                    <strong>1.</strong> افتح <code>Status</code> وتأكد أن <strong>Direction Switch</strong> يتغير بين (Forward / Neutral / Reverse) عند تحريك العصا.<br>
+                    <strong>2.</strong> تأكد أن <strong>Parking Brake</strong> يعطي <code>OFF</code> عند فك الفرامل، وأن <strong>Left Brake Pedal</strong> يقرأ <code>0%</code>.<br>
+                    <strong>3.</strong> افتح <code>Active Codes</code>؛ إذا ظهر كود <code>FMI 05</code> على كويل معين، فهناك سلك مقطوع أو فيشة غير محكمة. إذا ظهر <code>FMI 06</code>، فهناك شورت أرضي في السلك أو الكويل.<br>
+                    <strong>4.</strong> إذا كانت الشاشة خالية من الأعطال والمعدة تعشق بـ "نتعة" أو بطء، قم فوراً بعمل <strong>Transmission Fill Calibration</strong> بعد تسخين الزيت فوق 60°C.
+                </div>
+            </div>
+
+            <div class="page-footer">
+                <span>تم إعداد الدليل الميداني الشامل لبرنامج Cat ET | معدة CAT 980H (JMS05908)</span>
+                <span>صفحة 4 / 4</span>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function toggleCheck(li) {
+            const checkbox = li.querySelector('input[type="checkbox"]');
+            if (event.target !== checkbox) {
+                checkbox.checked = !checkbox.checked;
+            }
+            if (checkbox.checked) {
+                li.classList.add('checked-item');
+            } else {
+                li.classList.remove('checked-item');
+            }
+        }
+
+        function resetAll() {
+            document.querySelectorAll('.checklist li').forEach(li => {
+                li.classList.remove('checked-item');
+                li.querySelector('input[type="checkbox"]').checked = false;
+            });
+        }
+
+        function decodeFault() {
+            const cid = document.getElementById('cidSelect');
+            const fmi = document.getElementById('fmiSelect');
+            const cidText = cid.options[cid.selectedIndex].text;
+            const fmiVal = fmi.value;
+            const out = document.getElementById('faultOutput');
+
+            let advice = "";
+            if (fmiVal === "03") {
+                advice = "فولت مرتفع (+24V) على خط الإشارة. افصل الفيشة عن المكون؛ إذا استمر الكود FMI 03 فهناك تلامس في الضفيرة مع سلك كهرباء موجب، وإذا تحول إلى FMI 05 فالمكون الداخلي تالف.";
+            } else if (fmiVal === "05") {
+                advice = "دائرة مفتوحة (Open Circuit). تأكد من إحكام قفل الفيشة، ثم قس مقاومة الكويل/الحساس (الكويل يجب أن يكون 8.7 أوم)، وتأكد من سلامة السلك الأرضي المشترك 975-WH.";
+            } else if (fmiVal === "06") {
+                advice = "شورت أرضي (Grounded). سلك الإشارة ملامس لجسم المعدة أو ملف الكويل محروق من الداخل (مقاومة منخفضة جداً). افصل الكويل وقس العزل بين السلك والشاسيه.";
+            } else if (fmiVal === "02") {
+                advice = "إشارة متقطعة أو غير منطقية. افحص تآكل الأطراف (Pins) داخل الفيشة أو وجود رطوبة/زيت داخل فيشة CONN 4.";
+            } else if (fmiVal === "08") {
+                advice = "تردد نبضات غير طبيعي (خاص بحساسات السرعة). فك الحساس ونظفه من الرايش المعدني وتأكد من ضبط المسافة (Air Gap) مع الترس.";
+            } else if (fmiVal === "13") {
+                advice = "المكون خارج المعايرة. ادخل على قائمة Service > Calibrations في برنامج Cat ET ونفذ المعايرة الخاصة به بعد استيفاء شروط الحرارة.";
+            }
+
+            out.innerHTML = `<strong>التشخيص الفوري لـ (${cidText}):</strong><br>${advice}`;
+        }
+    </script>
+</body>
+</html>
