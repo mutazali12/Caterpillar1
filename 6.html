@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>التقرير الفني الشامل - لودر CAT 980H (JMS05908) - شركة الأمل</title>
+<style>
+  :root {
+    --cat-yellow: #f5b800;
+    --cat-yellow-dark: #d9a300;
+    --cat-dark: #14171d;
+    --cat-charcoal: #222732;
+    --ink-primary: #1e293b;
+    --ink-secondary: #475569;
+    --bg-page: #e5e9f0;
+    --bg-card: #ffffff;
+    --bg-soft: #f8fafc;
+    --border-light: #cbd5e1;
+    --danger-bg: #fef2f2;
+    --danger-bd: #dc2626;
+    --danger-txt: #7f1d1d;
+    --warn-bg: #fffbeb;
+    --warn-bd: #d97706;
+    --warn-txt: #78350f;
+    --ok-bg: #f0fdf4;
+    --ok-bd: #16a34a;
+    --ok-txt: #14532d;
+    --info-bg: #eff6ff;
+    --info-bd: #2563eb;
+    --info-txt: #1e3a8a;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    background: var(--bg-page);
+    color: var(--ink-primary);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* شريط الأدوات العلوي */
+  .ebook-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--cat-dark);
+    color: #ffffff;
+    padding: 12px 24px;
+    border-bottom: 4px solid var(--cat-yellow);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  }
+
+  .toolbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .toolbar-logo {
+    background: var(--cat-yellow);
+    color: #111827;
+    font-weight: 900;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+  }
+
+  .toolbar-text h4 {
+    font-size: 0.98rem;
+    font-weight: 700;
+  }
+
+  .toolbar-text span {
+    font-size: 0.78rem;
+    color: #cbd5e1;
+  }
+
+  .toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .btn-download {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--cat-yellow);
+    color: #111827;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 0.94rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(245, 184, 0, 0.35);
+    transition: background 0.2s ease, transform 0.15s ease;
+  }
+
+  .btn-download:hover {
+    background: #eab308;
+    transform: translateY(-1px);
+  }
+
+  /* حاوية الكتاب الإلكتروني */
+  .ebook-container {
+    max-width: 980px;
+    margin: 26px auto 50px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 0 14px;
+  }
+
+  .book-page {
+    background: var(--bg-card);
+    border-radius: 14px;
+    border: 1px solid var(--border-light);
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+  }
+
+  /* صفحة الغلاف */
+  .cover-page {
+    background: linear-gradient(145deg, #14171d 0%, #232834 65%, #181b22 100%);
+    color: #ffffff;
+    padding: 42px 38px 34px;
+    border-bottom: 6px solid var(--cat-yellow);
+    position: relative;
+  }
+
+  .cover-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .company-pill {
+    background: var(--cat-yellow);
+    color: #111827;
+    font-weight: 900;
+    font-size: 0.95rem;
+    padding: 6px 16px;
+    border-radius: 999px;
+  }
+
+  .doc-serial {
+    font-family: Consolas, monospace;
+    font-size: 0.85rem;
+    color: #cbd5e1;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 5px 12px;
+    border-radius: 6px;
+  }
+
+  .cover-title-area h1 {
+    font-size: 1.85rem;
+    line-height: 1.35;
+    margin-bottom: 10px;
+    color: #ffffff;
+  }
+
+  .cover-title-area h1 span {
+    color: var(--cat-yellow);
+  }
+
+  .cover-subtitle {
+    color: #cbd5e1;
+    font-size: 1rem;
+    max-width: 780px;
+    margin-bottom: 28px;
+  }
+
+  .cover-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+
+  .meta-card {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-right: 4px solid var(--cat-yellow);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+
+  .meta-label {
+    font-size: 0.78rem;
+    color: #94a3b8;
+    display: block;
+    margin-bottom: 3px;
+  }
+
+  .meta-val {
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: #ffffff;
+    font-family: Consolas, "Segoe UI", sans-serif;
+  }
+
+  /* فهرس الفصول داخل الغلاف */
+  .toc-box {
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid rgba(245, 184, 0, 0.35);
+    border-radius: 10px;
+    padding: 18px 20px;
+  }
+
+  .toc-title {
+    color: var(--cat-yellow);
+    font-size: 0.95rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 8px 18px;
+    font-size: 0.88rem;
+    color: #e2e8f0;
+  }
+
+  .toc-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .toc-num {
+    background: var(--cat-yellow);
+    color: #111827;
+    font-weight: 800;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    flex-shrink: 0;
+  }
+
+  /* ترويسة الفصول */
+  .chapter-header {
+    background: var(--bg-soft);
+    border-bottom: 2px solid var(--border-light);
+    padding: 18px 28px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .chapter-tag {
+    background: var(--cat-dark);
+    color: var(--cat-yellow);
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 5px;
+    margin-bottom: 4px;
+    display: inline-block;
+  }
+
+  .chapter-header h2 {
+    font-size: 1.25rem;
+    color: var(--cat-dark);
+  }
+
+  .status-badge {
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 800;
+  }
+
+  .badge-danger {
+    background: var(--danger-bg);
+    color: var(--danger-txt);
+    border: 1px solid #fca5a5;
+  }
+
+  .badge-ok {
+    background: var(--ok-bg);
+    color: var(--ok-txt);
+    border: 1px solid #86efac;
+  }
+
+  .badge-warn {
+    background: var(--warn-bg);
+    color: var(--warn-txt);
+    border: 1px solid #fcd34d;
+  }
+
+  .chapter-body {
+    padding: 24px 28px 30px;
+  }
+
+  .lead-text {
+    margin-bottom: 16px;
+    color: var(--ink-primary);
+    font-size: 0.96rem;
+  }
+
+  /* بطاقات التنبيه والتشخيص */
+  .callout {
+    border-radius: 10px;
+    padding: 15px 18px;
+    margin-bottom: 18px;
+    font-size: 0.93rem;
+  }
+
+  .callout-danger {
+    background: var(--danger-bg);
+    border: 1px solid #fca5a5;
+    border-right: 5px solid var(--danger-bd);
+    color: var(--danger-txt);
+  }
+
+  .callout-warn {
+    background: var(--warn-bg);
+    border: 1px solid #fcd34d;
+    border-right: 5px solid var(--warn-bd);
+    color: var(--warn-txt);
+  }
+
+  .callout-ok {
+    background: var(--ok-bg);
+    border: 1px solid #86efac;
+    border-right: 5px solid var(--ok-bd);
+    color: var(--ok-txt);
+  }
+
+  .callout-info {
+    background: var(--info-bg);
+    border: 1px solid #93c5fd;
+    border-right: 5px solid var(--info-bd);
+    color: var(--info-txt);
+  }
+
+  .callout h3 {
+    font-size: 1rem;
+    margin-bottom: 6px;
+  }
+
+  /* الجداول */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    margin: 14px 0 20px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+
+  th {
+    background: var(--cat-dark);
+    color: #ffffff;
+    padding: 11px 12px;
+    text-align: right;
+    font-weight: 700;
+  }
+
+  td {
+    padding: 10px 12px;
+    border-top: 1px solid var(--border-light);
+    vertical-align: top;
+  }
+
+  tbody tr:nth-child(even) {
+    background: var(--bg-soft);
+  }
+
+  .code-tag {
+    display: inline-block;
+    font-family: Consolas, monospace;
+    font-weight: 700;
+    font-size: 0.83rem;
+    background: #e2e8f0;
+    color: #0f172a;
+    padding: 2px 8px;
+    border-radius: 5px;
+    white-space: nowrap;
+  }
+
+  .code-tag-red {
+    background: #fee2e2;
+    color: #991b1b;
+  }
+
+  .code-tag-amber {
+    background: #fef3c7;
+    color: #92400e;
+  }
+
+  .code-tag-green {
+    background: #dcfce7;
+    color: #166534;
+  }
+
+  /* بطاقات الفحص الميداني */
+  .check-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin: 14px 0 18px;
+  }
+
+  .check-card {
+    background: var(--bg-soft);
+    border: 1px solid var(--border-light);
+    border-top: 4px solid var(--cat-yellow);
+    border-radius: 9px;
+    padding: 14px 16px;
+  }
+
+  .check-card h4 {
+    font-size: 0.96rem;
+    color: var(--cat-dark);
+    margin-bottom: 6px;
+  }
+
+  .check-card p, .check-card ul {
+    font-size: 0.88rem;
+    color: var(--ink-secondary);
+  }
+
+  .check-card ul {
+    padding-right: 18px;
+    margin-top: 4px;
+  }
+
+  /* قائمة خطوات الأولوية */
+  .priority-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .priority-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    background: var(--bg-soft);
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+
+  .priority-num {
+    background: var(--cat-dark);
+    color: var(--cat-yellow);
+    font-weight: 900;
+    font-size: 1rem;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* قسم الاعتماد والتوقيع */
+  .signoff-section {
+    background: #f8fafc;
+    border-top: 3px solid var(--cat-dark);
+    padding: 24px 28px 30px;
+  }
+
+  .signoff-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .signoff-header h3 {
+    font-size: 1.1rem;
+    color: var(--cat-dark);
+  }
+
+  .signoff-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+  }
+
+  .sign-box {
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+
+  .sign-box-title {
+    font-size: 0.82rem;
+    color: var(--ink-secondary);
+    margin-bottom: 4px;
+  }
+
+  .sign-box-name {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--cat-dark);
+    margin-bottom: 12px;
+  }
+
+  .signature-draw {
+    border-top: 1px dashed #94a3b8;
+    padding-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    font-size: 0.84rem;
+    color: var(--ink-secondary);
+  }
+
+  .sig-script {
+    font-family: "Brush Script MT", "Segoe Script", Georgia, serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: 0.5px;
+  }
+
+  .book-footer {
+    background: var(--cat-dark);
+    color: #cbd5e1;
+    padding: 12px 28px;
+    font-size: 0.8rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  /* تنسيقات الطباعة والتصدير إلى PDF ككتاب إلكتروني */
+  @media print {
+    @page {
+      size: A4 portrait;
+      margin: 11mm;
+    }
+
+    body {
+      background: #ffffff;
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+
+    .no-print,
+    .ebook-toolbar {
+      display: none !important;
+    }
+
+    .ebook-container {
+      max-width: 100%;
+      margin: 0;
+      padding: 0;
+      gap: 0;
+    }
+
+    .book-page {
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      margin-bottom: 0;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .book-page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    .cover-page {
+      min-height: 265mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-radius: 8px;
+    }
+
+    .cover-page,
+    .chapter-header,
+    th,
+    .callout,
+    .check-card,
+    .priority-item,
+    .signoff-section,
+    .book-footer,
+    .code-tag,
+    .status-badge,
+    .company-pill,
+    .toc-num,
+    .priority-num {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .table-wrap {
+      overflow: visible;
+      border: 1px solid #cbd5e1;
+    }
+
+    table {
+      font-size: 11.5px;
+    }
+
+    tr,
+    .callout,
+    .check-card,
+    .priority-item,
+    .sign-box {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- شريط التحكم والتصدير -->
+  <header class="ebook-toolbar no-print">
+    <div class="toolbar-brand">
+      <span class="toolbar-logo">AL AMAL • CAT 980H</span>
+      <div class="toolbar-text">
+        <h4>التقرير الهندسي الشامل لتشخيص المعدة — لودر كاتربيلر 980H</h4>
+        <span>شركة الأمل • إعداد وفحص: معتز (MUTAZ) • PIN: JMS05908</span>
+      </div>
+    </div>
+    <div class="toolbar-actions">
+      <button type="button" class="btn-download" id="downloadPdfBtn" onclick="downloadEbookPdf()">
+        <span>تنزيل الكتاب الإلكتروني PDF</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="ebook-container">
+
+    <!-- الصفحة 1: غلاف الكتاب الإلكتروني -->
+    <section class="book-page cover-page">
+      <div>
+        <div class="cover-top">
+          <span class="company-pill">شركة الأمل للمعدات والخدمات الهندسية</span>
+          <span class="doc-serial">CAT ET 2019A • REPORT: JMS05908</span>
+        </div>
+
+        <div class="cover-title-area">
+          <h1>التقرير الفني الشامل لتشخيص الأعطال<br><span>لودر كاتربيلر CAT 980H</span></h1>
+          <p class="cover-subtitle">تحليل هندسي مفصل لحالة منظومة الرفع والنزول (Implement System)، وحدة التحكم في الجربوكس (Transmission ECM)، وأداء المحرك (C15) مستخرج من تقرير حالة المنتج (Product Status Report).</p>
+        </div>
+
+        <div class="cover-meta-grid">
+          <div class="meta-card">
+            <span class="meta-label">الجهة المالكة / الشركة</span>
+            <span class="meta-val">شركة الأمل (AL AMAL)</span>
+          </div>
+          <div class="meta-card">
+            <span class="meta-label">مستخدم الجهاز والفاحص</span>
+            <span class="meta-val">معتز (USER MUTAZ)</span>
+          </div>
+          <div class="meta-card">
+            <span class="meta-label">الرقم التسلسلي للمعدة (PIN)</span>
+            <span class="meta-val">JMS05908</span>
+          </div>
+          <div class="meta-card">
+            <span class="meta-label">تاريخ ووقت الفحص</span>
+            <span class="meta-val">2026-12-06 | 06:19 PM</span>
+          </div>
+          <div class="meta-card">
+            <span class="meta-label">ساعات تشغيل المحرك</span>
+            <span class="meta-val">2,958 Hours (C15)</span>
+          </div>
+          <div class="meta-card">
+            <span class="meta-label">ساعات الجربوكس (REB01886)</span>
+            <span class="meta-val">20,255 Hours</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="toc-box">
+        <div class="toc-title">محتويات الكتاب الإلكتروني الفني</div>
+        <div class="toc-grid">
+          <div class="toc-item"><span class="toc-num">1</span><span>تشخيص توقف الرفع والنزول (Implement ECM)</span></div>
+          <div class="toc-item"><span class="toc-num">2</span><span>فحص حالة الجربوكس والكويلات (Transmission)</span></div>
+          <div class="toc-item"><span class="toc-num">3</span><span>تحليل أكواد وبيانات محرك C15</span></div>
+          <div class="toc-item"><span class="toc-num">4</span><span>خطة الإصلاح الميدانية والاعتماد والتوقيع</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- الفصل الأول: منظومة الجردل -->
+    <section class="book-page">
+      <div class="chapter-header">
+        <div>
+          <span class="chapter-tag">الفصل الأول • منظومة الهيدروليك والجردل</span>
+          <h2>تشخيص سبب توقف حركات الرفع والنزول والقلب واللم</h2>
+        </div>
+        <span class="status-badge badge-danger">حرج: فاقد الاتصال (Not Communicating)</span>
+      </div>
+
+      <div class="chapter-body">
+        <p class="lead-text">أظهر فحص الاتصال عبر برنامج <strong>Cat Electronic Technician (Cat ET)</strong> أن وحدة التحكم الرئيسية المسؤولة عن تشغيل حركات الجردل <strong>(Implement ECM - MID 082)</strong> وكذلك شاشة مراقبة المعدة <strong>(Cat Monitor System)</strong> لا تستجيبان نهائياً على شبكة البيانات:</p>
+
+        <div class="callout callout-danger">
+          <h3>النتيجة المسجلة في تقرير الفحص:</h3>
+          <p><strong>Implement 980H (JMS05908): Not Communicating</strong><br>
+          <strong>Cat Monitor System 980H (JMS05908): Not Communicating</strong></p>
+        </div>
+
+        <p class="lead-text"><strong>التفسير الهندسي العملي:</strong> عندما يكون كنترول المعدات <code>Implement ECM</code> فاقداً للاتصال بالكامل، فإنه لن يرسل أي إشارات تحكم إلى بلوف وكويلات الرفع أو النزول أو القلب أو اللم، كما لن يفتح كويل تأمين البايلوت الرئيسي <code>CID 0358</code>. هذا يؤكد أن المشكلة ليست في كويل منفرد أو عصا التحكم، بل في <strong>انقطاع التغذية الكهربائية أو الأرضي عن الكنترول</strong> أو خلل في خط الاتصال أو تلف وحدة التحكم نفسها.</p>
+
+        <div class="check-grid">
+          <div class="check-card">
+            <h4>1. موقع الكنترول والوصول إليه</h4>
+            <p>يقع كنترول الجردل <strong>Implement ECM</strong> (رقم قطعة <code>172-9391</code>) في الجانب الأيمن الخلفي داخل الكابينة خلف مقعد السائق مباشرة، بجانب كنترول الجربوكس، وله فيشتان <code>J1</code> و <code>J2</code> (كل فيشة 40 طرفاً).</p>
+          </div>
+          <div class="check-card">
+            <h4>2. فحص الفيوزات والتغذية (24V)</h4>
+            <ul>
+              <li>فحص فيوز تغذية <strong>Implement ECM</strong> في لوحة الفيوزات.</li>
+              <li>قياس <strong>+24V</strong> مستمر على أطراف البطارية في فيشة <code>J1</code> (أطراف 31، 38، 39).</li>
+              <li>قياس <strong>+24V</strong> عند فتح الكونتاكت على طرف <code>1</code> (Keyswitch).</li>
+            </ul>
+          </div>
+          <div class="check-card">
+            <h4>3. فحص الأرضي وخط البيانات</h4>
+            <ul>
+              <li>التأكد من استمرارية الأرضي الجيد مع شاسيه المعدة على أطراف <code>J1</code> (13، 23، 57).</li>
+              <li>مراجعة أسلاك شبكة <strong>Cat Data Link</strong> الواصلة بين فيشة الفحص والكنترول وشاشة العدادات.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout callout-info">
+          <strong>مؤشر تشخيصي هام:</strong> بما أن كنترول المحرك (C15) وكنترول الجربوكس ونظام Product Link يتواصلون بنجاح مع جهاز الفحص، فإن كابل الفحص (Comm Adapter) سليم، وينحصر العطل في دائرة تغذية أو ضفيرة كنترول الجردل وشاشة العدادات.
+        </div>
+      </div>
+    </section>
+
+    <!-- الفصل الثاني: الجربوكس -->
+    <section class="book-page">
+      <div class="chapter-header">
+        <div>
+          <span class="chapter-tag">الفصل الثاني • منظومة نقل القدرة (REB01886)</span>
+          <h2>حالة الجربوكس ونتيجة توصيل الكويلات التناسبية الستة</h2>
+        </div>
+        <span class="status-badge badge-ok">سليم كهربائياً: لا توجد أكواد نشطة</span>
+      </div>
+
+      <div class="chapter-body">
+        <div class="callout callout-ok">
+          <h3>مؤشر نجاح توصيل الكويلات:</h3>
+          <p>يؤكد التقرير عدم وجود أي أكواد أعطال نشطة حالياً على كنترول الجربوكس (<strong>No Active Diagnostic Codes - MID 081</strong>)، مما يثبت أن جميع الكويلات التناسبية الستة (<code>244-3114</code>) متصلة بشكل صحيح وتقرأ مقاومة طبيعية دون قطع أو قصر.</p>
+        </div>
+
+        <p class="lead-text">يوضح الجدول التالي مواصفات كنترول الجربوكس المسجلة في التقرير وتحليل الأكواد المخزنة السابقة (Logged Codes) التي سجلت عند ساعة 20,254 أثناء أعمال الفك والصيانة:</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>كود العطل</th>
+                <th>الوصف الفني (Description)</th>
+                <th>التكرار / الساعة</th>
+                <th>التفسير والإجراء المطلوب</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="code-tag code-tag-green">1401-5</span></td>
+                <td>Transmission Solenoid 1: Current Below Normal</td>
+                <td>3 مرات (20254)</td>
+                <td>كويل كلتش الرجوع للخلف (Reverse) — سُجل أثناء فصل الفيشة، وحالته الآن نشطة وسليمة.</td>
+              </tr>
+              <tr>
+                <td><span class="code-tag code-tag-green">1402-5</span></td>
+                <td>Transmission Solenoid 2: Current Below Normal</td>
+                <td>10 مرات (20254)</td>
+                <td>كويل كلتش التقدم للأمام (Forward) — سُجل أثناء فصل الفيشة، وحالته الآن نشطة وسليمة.</td>
+              </tr>
+              <tr>
+                <td><span class="code-tag code-tag-amber">585-2 / 673-2</span></td>
+                <td>Transmission Output Speed Sensor #1 &amp; #2</td>
+                <td>127 مرة (20251)</td>
+                <td>قراءة متقطعة لحساسات سرعة خرج الجربوكس — تُمسح وتُراقب أثناء التجربة الميدانية.</td>
+              </tr>
+              <tr>
+                <td><span class="code-tag code-tag-amber">177-4</span></td>
+                <td>Transmission Oil Temperature Sensor: Voltage Below Normal</td>
+                <td>127 مرة (20230)</td>
+                <td>قصر أرضي أو تلف في حساس حرارة زيت الجربوكس — يُفحص سلك الحساس لأن قراءته ضرورية للمعايرة.</td>
+              </tr>
+              <tr>
+                <td><span class="code-tag">590-9 / 562-12</span></td>
+                <td>ECM / Cat Monitor Abnormal Update Rate</td>
+                <td>3 مرات (20254)</td>
+                <td>انقطاع اتصال مؤقت أثناء فصل الكنترولات أو ضعف البطاريات.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-warn">
+          <strong>شرط إتمام معايرة الجربوكس:</strong> بعد إعادة تشغيل كنترول الجردل والتأكد من سلامة قراءة حساس حرارة زيت الجربوكس (كود <code>177-4</code>)، يجب تسخين زيت الجربوكس إلى درجة حرارة التشغيل (60°C – 80°C) ثم تنفيذ معايرة تعشيق الكلتشات <strong>(Transmission Fill Calibration)</strong> لضمان نعومة النقل بين الغيارات.
+        </div>
+      </div>
+    </section>
+
+    <!-- الفصل الثالث: المحرك C15 -->
+    <section class="book-page">
+      <div class="chapter-header">
+        <div>
+          <span class="chapter-tag">الفصل الثالث • وحدة التحكم في المحرك (C15)</span>
+          <h2>تحليل الأكواد النشطة والمخزنة وبيانات تشغيل المحرك</h2>
+        </div>
+        <span class="status-badge badge-warn">يوجد 3 أكواد نشطة (Active Codes)</span>
+      </div>
+
+      <div class="chapter-body">
+        <p class="lead-text">يعمل المحرك بكنترول رقم <code>2622879-01</code> (إصدار سوفت وير <code>JUL07</code>) وبإجمالي ساعات تشغيل مسجلة <strong>2,958 ساعة</strong>. يوضح الجدول أدناه كافة الأكواد النشطة والمخزنة التي تتطلب معالجة فنية:</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>الكود</th>
+                <th>الحالة</th>
+                <th>الوصف الفني</th>
+                <th>السبب الجذري وخطوات المعالجة</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="code-tag code-tag-red">261-13</span></td>
+                <td><strong>نشط (Active)</strong></td>
+                <td>Engine Timing Calibration: Out of Calibration</td>
+                <td>توقيت المحرك غير معاير؛ يتطلب تركيب حساس التوقيت المغناطيسي (Timing Probe) في الفتحة المخصصة بالمحرك وإجراء المعايرة عبر Cat ET.</td>
+              </tr>
+              <tr>
+                <td><span class="code-tag code-tag-red">267-2</span></td>
+                <td><strong>نشط (Active)</strong></td>
+                <td>Remote Shutdown Input: Erratic or Incorrect</td>
+                <td>إشارة مفتاح الإيقاف الطارئ الأرضي (Ground Level Shutdown Switch بجانب السلم) غير مستقرة؛ افحص المفتاح والضفيرة لمنع توقف المحرك المفاجئ.</td>
+              </tr>
+              <tr>
+                <td><span class="code-tag code-tag-red">268-2</span></td>
+                <td><strong>نشط (Active)</strong></td>
+                <td>Programmed Parameter Fault (Serial &amp; Injector Trim)</td>
+                <td>الرقم التسلسلي للمحرك غير مبرمج (Not Programmed) وأكواد معايرة الرشاشات الستة (Injector Trim) غير مدخلة في الكنترول؛ يلزم إدخالها عبر Cat ET.</td>
+              </tr>
+              <tr>
+                <td><span class="code-tag code-tag-amber">6-6</span></td>
+                <td>مخزن (42 مرة)</td>
+                <td>Cylinder #6 Injector: Current Above Normal</td>
+                <td>ارتفاع تيار ملف رشاش رقم 6؛ افحص فيشة وضفيرة الرشاش السادس أسفل غطاء التاكيهات وتأكد من عدم وجود تلامس أرضي.</td>
+              </tr>
+              <tr>
+                <td><span class="code-tag code-tag-amber">275-3</span></td>
+                <td>مخزن (11 مرة)</td>
+                <td>Right Turbocharger Inlet Pressure Sensor: Voltage High</td>
+                <td>ارتفاع جهد حساس ضغط مدخل التيربو الأيمن (أو سلك الإشارة مفتوح) عند ساعة 2957.</td>
+              </tr>
+              <tr>
+                <td><span class="code-tag">E172</span></td>
+                <td>حدث مخزن</td>
+                <td>High Air Filter Restriction</td>
+                <td>انسداد فلتر الهواء عند ساعة 2892 — تأكد من نظافة الفلاتر الداخلية والخارجية.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="check-grid">
+          <div class="check-card">
+            <h4>مؤشرات التشغيل المسجلة للمحرك</h4>
+            <ul>
+              <li>إجمالي ساعات التشغيل: <strong>2,958 ساعة</strong></li>
+              <li>نسبة التشغيل على السلانسيه (Idle): <strong>62.39%</strong></li>
+              <li>سرعة السلانسيه المبرمجة: <strong>800 RPM</strong> (والخمول 600 RPM)</li>
+            </ul>
+          </div>
+          <div class="check-card">
+            <h4>معدلات استهلاك الوقود والحمل</h4>
+            <ul>
+              <li>إجمالي الوقود المستهلك: <strong>22,436 جالون</strong></li>
+              <li>متوسط معدل الاستهلاك: <strong>7.59 جالون/ساعة</strong></li>
+              <li>معامل الحمل الإجمالي (Load Factor): <strong>42%</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- الفصل الرابع: خطة العمل والتوقيع -->
+    <section class="book-page">
+      <div class="chapter-header">
+        <div>
+          <span class="chapter-tag">الفصل الرابع • خطة العمل والاعتماد الرسمي</span>
+          <h2>ملخص الأولويات الميدانية وتوثيق الفحص</h2>
+        </div>
+        <span class="status-badge badge-ok">معتمد للتنفيذ الميداني</span>
+      </div>
+
+      <div class="chapter-body">
+        <p class="lead-text">لضمان عودة المعدة للعمل بكامل كفاءتها الهيدروليكية والميكانيكية دون أخطاء برمجية، تُنفذ الخطوات التالية بالترتيب:</p>
+
+        <div class="priority-list">
+          <div class="priority-item">
+            <span class="priority-num">1</span>
+            <div>
+              <strong>إعادة تشغيل كنترول الجردل (Implement ECM):</strong>
+              <p>فحص فيوز التغذية، وقياس جهد 24V والأرضي على فيشة <code>J1</code> خلف كرسي السائق يمين لإعادة اتصال الكنترول وشاشة العدادات وتشغيل حركات الرفع والنزول.</p>
+            </div>
+          </div>
+
+          <div class="priority-item">
+            <span class="priority-num">2</span>
+            <div>
+              <strong>تأمين دائرة الإيقاف الطارئ للمحرك (كود 267-2):</strong>
+              <p>فحص مفتاح الإيقاف الأرضي بجانب سلم المعدة والتأكد من سلامة أسلاكه لمنع تفعيل الإيقاف المفاجئ أثناء التشغيل.</p>
+            </div>
+          </div>
+
+          <div class="priority-item">
+            <span class="priority-num">3</span>
+            <div>
+              <strong>برمجة ومعايرة المحرك والجربوكس عبر Cat ET:</strong>
+              <p>إدخال الرقم التسلسلي للمحرك وأكواد الرشاشات الستة (لإزالة كود <code>268-2</code>)، وتنفيذ معايرة توقيت المحرك (<code>261-13</code>)، ثم مسح الأكواد المخزنة في الجربوكس وتنفيذ <strong>Transmission Fill Calibration</strong>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- قسم التوقيع والاعتماد -->
+      <div class="signoff-section">
+        <div class="signoff-header">
+          <h3>اعتماد وتوقيع التقرير الفني</h3>
+          <span class="code-tag">DATE: 2026-12-06 | PIN: JMS05908</span>
+        </div>
+
+        <div class="signoff-grid">
+          <div class="sign-box">
+            <div class="sign-box-title">الجهة المالكة / الشركة المنفذة</div>
+            <div class="sign-box-name">شركة الأمل (AL AMAL)</div>
+            <div class="signature-draw">
+              <span>الختم / الاعتماد الإداري</span>
+              <strong>AL AMAL CO.</strong>
+            </div>
+          </div>
+
+          <div class="sign-box">
+            <div class="sign-box-title">مهندس الفحص ومستخدم جهاز التشخيص (Cat ET)</div>
+            <div class="sign-box-name">معتز (USER MUTAZ)</div>
+            <div class="signature-draw">
+              <span>التوقيع المعتمد:</span>
+              <span class="sig-script">Mutaz</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="book-footer">
+        <span>شركة الأمل — قسم الصيانة والتشخيص الإلكتروني للمعدات الثقيلة</span>
+        <span>إعداد: معتز (MUTAZ) • CAT 980H (JMS05908)</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <script>
+    function downloadEbookPdf() {
+      const prevTitle = document.title;
+      document.title = "CAT_980H_JMS05908_Technical_Ebook_AlAmal_Mutaz";
+      window.print();
+      setTimeout(() => {
+        document.title = prevTitle;
+      }, 500);
+    }
+  </script>
+</body>
+</html>
