@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دليل ترتيب ومهمة وفيشة بلوف وكويلات الجربوكس - CAT 980H (JMS)</title>
+<style>
+  :root {
+    --cat-yellow: #f5b800;
+    --cat-dark: #181a1f;
+    --cat-ink: #1e293b;
+    --cat-muted: #475569;
+    --cat-border: #cbd5e1;
+    --cat-soft: #f8fafc;
+    --cat-danger-bg: #fef2f2;
+    --cat-danger-bd: #dc2626;
+    --cat-warn-bg: #fffbeb;
+    --cat-warn-bd: #d97706;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    background: #eef2f6;
+    color: var(--cat-ink);
+    line-height: 1.6;
+  }
+
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--cat-dark);
+    color: #ffffff;
+    padding: 12px 20px;
+    border-bottom: 4px solid var(--cat-yellow);
+  }
+
+  .toolbar-title {
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .toolbar-sub {
+    font-size: 0.8rem;
+    color: #cbd5e1;
+  }
+
+  .pdf-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--cat-yellow);
+    color: #111827;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  }
+
+  .pdf-btn:hover {
+    background: #eab308;
+  }
+
+  .sheet {
+    max-width: 980px;
+    margin: 22px auto 40px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+    border: 1px solid var(--cat-border);
+  }
+
+  .hero {
+    background: linear-gradient(135deg, #181a1f 0%, #272b35 100%);
+    color: #ffffff;
+    padding: 24px 28px;
+    border-bottom: 5px solid var(--cat-yellow);
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--cat-yellow);
+    color: #111827;
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+
+  .hero h1 {
+    font-size: 1.45rem;
+    margin-bottom: 6px;
+  }
+
+  .hero p {
+    color: #e2e8f0;
+    font-size: 0.94rem;
+  }
+
+  .content {
+    padding: 24px 28px 32px;
+  }
+
+  .alert {
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    font-size: 0.92rem;
+  }
+
+  .alert-safety {
+    background: var(--cat-danger-bg);
+    border: 1px solid #fca5a5;
+    border-right: 5px solid var(--cat-danger-bd);
+    color: #7f1d1d;
+  }
+
+  .alert-tip {
+    background: var(--cat-warn-bg);
+    border: 1px solid #fcd34d;
+    border-right: 5px solid var(--cat-warn-bd);
+    color: #78350f;
+    margin-top: 18px;
+  }
+
+  h2 {
+    font-size: 1.15rem;
+    color: var(--cat-dark);
+    margin: 22px 0 12px;
+    padding-right: 10px;
+    border-right: 4px solid var(--cat-yellow);
+  }
+
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--cat-border);
+    border-radius: 8px;
+    margin-bottom: 20px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 680px;
+    font-size: 0.9rem;
+  }
+
+  th {
+    background: var(--cat-dark);
+    color: #ffffff;
+    padding: 11px 12px;
+    text-align: right;
+    font-weight: 700;
+  }
+
+  td {
+    padding: 10px 12px;
+    border-top: 1px solid var(--cat-border);
+    vertical-align: middle;
+  }
+
+  tbody tr:nth-child(even) {
+    background: var(--cat-soft);
+  }
+
+  .code-pill {
+    display: inline-block;
+    background: #e2e8f0;
+    color: #0f172a;
+    font-family: Consolas, monospace;
+    font-weight: 700;
+    font-size: 0.84rem;
+    padding: 2px 8px;
+    border-radius: 5px;
+  }
+
+  .wire-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: Consolas, monospace;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 2px 8px;
+    border-radius: 5px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+  }
+
+  .swatch {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 1px solid #334155;
+    display: inline-block;
+  }
+
+  .steps-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 10px;
+  }
+
+  .step-card {
+    background: var(--cat-soft);
+    border: 1px solid var(--cat-border);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+
+  .step-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .step-title {
+    font-weight: 700;
+    color: var(--cat-dark);
+    font-size: 0.98rem;
+  }
+
+  .step-loc {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #92400e;
+    background: #fef3c7;
+    padding: 2px 10px;
+    border-radius: 999px;
+  }
+
+  .step-verify {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--cat-border);
+    font-size: 0.87rem;
+    color: var(--cat-muted);
+  }
+
+  @media print {
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+
+    body {
+      background: #ffffff;
+    }
+
+    .no-print,
+    .toolbar {
+      display: none !important;
+    }
+
+    .sheet {
+      max-width: 100%;
+      margin: 0;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .hero {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    th {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .table-wrap {
+      overflow: visible;
+      border: none;
+    }
+
+    table {
+      min-width: 0;
+      font-size: 0.82rem;
+    }
+
+    tr,
+    .step-card,
+    .alert {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <header class="toolbar no-print">
+    <div>
+      <div class="toolbar-title">دليل ترتيب ومهمة وفيشة بلوف وكويلات الجربوكس — CAT 980H (JMS)</div>
+      <div class="toolbar-sub">مرجع RENR8682-05 • جاهز للعرض وللحفظ كملف PDF عبر زر الحفظ</div>
+    </div>
+    <button type="button" class="pdf-btn" id="savePdfBtn" onclick="exportToPdf()">
+      <span>حفظ PDF</span>
+    </button>
+  </header>
+
+  <main class="sheet">
+    <section class="hero">
+      <div class="hero-badge">CATERPILLAR 980H • PIN: CAT0980HVJMS05908</div>
+      <h1>ترتيب ومهمة وفيشة كل بلف وكويل في الجربوكس</h1>
+      <p>مرجع ميداني سريع لمطابقة البلوف والكويلات التناسبية الستة (Modulating Solenoid Valves) مع أسلاك الضفيرة والفيشة الرئيسية CONN 4 ووحدة التحكم MID 081.</p>
+    </section>
+
+    <div class="content">
+      <div class="alert alert-safety">
+        <strong>تحذير السلامة:</strong> افصل سكينة البطارية الرئيسية (Disconnect Switch)، وثبّت فرامل اليد، وضع حواجز أمان حول العجلات قبل فك أو توصيل أي فيشة أو بلف قرب الجربوكس.
+      </div>
+
+      <h2>جدول ترتيب ومهمة وفيشة كل بلف وكويل</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>البلف / الكويل</th>
+              <th>المهمة (الغيار / الاتجاه)</th>
+              <th>كود العطل (CID)</th>
+              <th>سلك الإشارة (Pin 1)</th>
+              <th>الأرضي المشترك (Pin 2)</th>
+              <th>مسار التوصيل</th>
+            </tr>
+          </thead>
+          <tbody id="solenoidTableBody"></tbody>
+        </table>
+      </div>
+
+      <h2>خطوات مطابقة الفيش والبلوف عملياً في الموقع</h2>
+      <div class="steps-list">
+        <div class="step-card">
+          <div class="step-head">
+            <span class="step-title">1. فحص الفيشة الرئيسية للضفيرة</span>
+            <span class="step-loc">CONN 4 (موقع 50) ← البلوف (موقع 31)</span>
+          </div>
+          <p>افحص أطراف التوصيل في الفيشة الرئيسية للجربوكس وتأكد من عدم وجود زيت أو صدأ أو بنز منحني قبل تتبع الأسلاك نحو البلوف الستة أعلى الجربوكس.</p>
+          <div class="step-verify"><strong>التحقق:</strong> جميع البنز نظيفة وثابتة في مكانها، ولا توجد استمرارية شورت بين خطوط الإشارة وجسم المعدة.</div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-head">
+            <span class="step-title">2. تمييز السلكين الأبيضين على كويل الغيار الأول</span>
+            <span class="step-loc">Clutch 6 (1st Gear)</span>
+          </div>
+          <p>في فيشة الكويل السادس يوجد سلكان باللون الأبيض: السلك <strong>901-WH</strong> للإشارة القادمة من الكنترول، والسلك <strong>975-WH</strong> للراجع الأرضي المشترك الموصول مع باقي الكويلات الخمسة.</p>
+          <div class="step-verify"><strong>التحقق:</strong> باستخدام وضع الاستمرارية (Continuity) في الأفوميتر، يظهر أن السلك 975-WH متصل مع الخط الأرضي المشترك لبقية الفيش، بينما 901-WH منفصل عنه متجهاً نحو CONN 4.</div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-head">
+            <span class="step-title">3. تثبيت كل فيشة على الكويل المخصص لوظيفته</span>
+            <span class="step-loc">من البلف 1 إلى البلف 6</span>
+          </div>
+          <p>ركّب كل فيشة على الكويل المثبت فوق البلف المسؤول عن غياره أو اتجاهه حسب الجدول أعلاه، واضغط على القفل حتى تسمع صوت التثبيت، ثم أعد توصيل البطارية واختبر الفيش في Cat ET.</p>
+          <div class="step-verify"><strong>التحقق:</strong> لا يظهر أي كود نشط (Active Code) تحت MID 081 عند فتح الكونتاكت، وتستجيب الكويلات في اختبار Override Parameters دون أخطاء FMI 05 أو 06.</div>
+        </div>
+      </div>
+
+      <div class="alert alert-tip">
+        <strong>ملاحظة ميدانية:</strong> إذا بدا ترتيب البلوف على الجربوكس في معدتك مختلفاً أو احتجت لتأكيد مكان كل بلف على جسم المعدة، يمكنك إرسال صورة واضحة لمجموعة البلوف والفيش أعلى الجربوكس.
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const solenoids = [
+      {
+        unit: "البلف / الكويل 1",
+        task: "كلتش الرجوع للخلف (Reverse)",
+        cid: "CID 1401",
+        signal: "751-GN",
+        colorName: "أخضر",
+        hex: "#16a34a",
+        ground: "975-WH (أبيض)",
+        path: "CONN 4 ← كنترول MID 081"
+      },
+      {
+        unit: "البلف / الكويل 2",
+        task: "كلتش التقدم للأمام (Forward)",
+        cid: "CID 1402",
+        signal: "752-YL",
+        colorName: "أصفر",
+        hex: "#eab308",
+        ground: "975-WH (أبيض)",
+        path: "CONN 4 ← كنترول MID 081"
+      },
+      {
+        unit: "البلف / الكويل 3",
+        task: "كلتش الغيار الرابع (4th Gear)",
+        cid: "CID 1403",
+        signal: "754-BU",
+        colorName: "أزرق",
+        hex: "#2563eb",
+        ground: "975-WH (أبيض)",
+        path: "CONN 4 ← كنترول MID 081"
+      },
+      {
+        unit: "البلف / الكويل 4",
+        task: "كلتش الغيار الثالث (3rd Gear)",
+        cid: "CID 1404",
+        signal: "755-OR",
+        colorName: "برتقالي",
+        hex: "#f97316",
+        ground: "975-WH (أبيض)",
+        path: "CONN 4 ← كنترول MID 081"
+      },
+      {
+        unit: "البلف / الكويل 5",
+        task: "كلتش الغيار الثاني (2nd Gear)",
+        cid: "CID 1405",
+        signal: "900-PU",
+        colorName: "بنفسجي",
+        hex: "#9333ea",
+        ground: "975-WH (أبيض)",
+        path: "CONN 4 ← كنترول MID 081"
+      },
+      {
+        unit: "البلف / الكويل 6",
+        task: "كلتش الغيار الأول (1st Gear)",
+        cid: "CID 1406",
+        signal: "901-WH",
+        colorName: "أبيض",
+        hex: "#ffffff",
+        ground: "975-WH (أبيض)",
+        path: "CONN 4 ← كنترول MID 081"
+      }
+    ];
+
+    const tbody = document.getElementById("solenoidTableBody");
+    solenoids.forEach((item) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><strong>${item.unit}</strong></td>
+        <td>${item.task}</td>
+        <td><span class="code-pill">${item.cid}</span></td>
+        <td>
+          <span class="wire-chip">
+            <span class="swatch" style="background:${item.hex}"></span>
+            <span>${item.signal} (${item.colorName})</span>
+          </span>
+        </td>
+        <td><span class="code-pill">${item.ground}</span></td>
+        <td>${item.path}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    function exportToPdf() {
+      const prevTitle = document.title;
+      document.title = "CAT_980H_JMS_Transmission_Solenoids_Guide";
+      window.print();
+      setTimeout(() => {
+        document.title = prevTitle;
+      }, 500);
+    }
+  </script>
+</body>
+</html>

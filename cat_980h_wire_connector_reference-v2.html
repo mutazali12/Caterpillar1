@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دليل كويلات الجربوكس والربط مع رقم السلك والفيشة - CAT 980H (JMS)</title>
+<style>
+  :root {
+    --cat-yellow: #f5b800;
+    --cat-dark: #181a1f;
+    --cat-ink: #1e293b;
+    --cat-muted: #475569;
+    --cat-border: #cbd5e1;
+    --cat-soft: #f8fafc;
+    --cat-danger-bg: #fef2f2;
+    --cat-danger-bd: #dc2626;
+    --cat-info-bg: #eff6ff;
+    --cat-info-bd: #2563eb;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    background: #eef2f6;
+    color: var(--cat-ink);
+    line-height: 1.65;
+  }
+
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--cat-dark);
+    color: #ffffff;
+    padding: 12px 22px;
+    border-bottom: 4px solid var(--cat-yellow);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+  }
+
+  .toolbar-title {
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .toolbar-sub {
+    font-size: 0.8rem;
+    color: #cbd5e1;
+  }
+
+  .pdf-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--cat-yellow);
+    color: #111827;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  }
+
+  .pdf-btn:hover {
+    background: #eab308;
+  }
+
+  .sheet {
+    max-width: 1020px;
+    margin: 22px auto 44px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+    border: 1px solid var(--cat-border);
+  }
+
+  .hero {
+    background: linear-gradient(135deg, #181a1f 0%, #272b35 100%);
+    color: #ffffff;
+    padding: 24px 28px;
+    border-bottom: 5px solid var(--cat-yellow);
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--cat-yellow);
+    color: #111827;
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+
+  .hero h1 {
+    font-size: 1.45rem;
+    margin-bottom: 6px;
+  }
+
+  .hero p {
+    color: #e2e8f0;
+    font-size: 0.94rem;
+  }
+
+  .content {
+    padding: 24px 28px 34px;
+  }
+
+  h2 {
+    font-size: 1.15rem;
+    color: var(--cat-dark);
+    margin: 22px 0 12px;
+    padding-right: 10px;
+    border-right: 4px solid var(--cat-yellow);
+  }
+
+  h2:first-child {
+    margin-top: 0;
+  }
+
+  .box {
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    font-size: 0.92rem;
+  }
+
+  .box-info {
+    background: var(--cat-info-bg);
+    border: 1px solid #93c5fd;
+    border-right: 5px solid var(--cat-info-bd);
+    color: #1e3a8a;
+  }
+
+  .box-danger {
+    background: var(--cat-danger-bg);
+    border: 1px solid #fca5a5;
+    border-right: 5px solid var(--cat-danger-bd);
+    color: #7f1d1d;
+  }
+
+  .ref-links {
+    margin-top: 8px;
+    padding-right: 20px;
+    display: grid;
+    gap: 6px;
+  }
+
+  .ref-links a {
+    color: #1d4ed8;
+    font-weight: 600;
+    text-decoration: underline;
+    word-break: break-word;
+  }
+
+  .bullets {
+    padding-right: 20px;
+    display: grid;
+    gap: 8px;
+    margin-bottom: 16px;
+    font-size: 0.93rem;
+  }
+
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--cat-border);
+    border-radius: 8px;
+    margin: 12px 0 18px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 680px;
+    font-size: 0.89rem;
+  }
+
+  th {
+    background: var(--cat-dark);
+    color: #ffffff;
+    padding: 11px 12px;
+    text-align: right;
+    font-weight: 700;
+  }
+
+  td {
+    padding: 10px 12px;
+    border-top: 1px solid var(--cat-border);
+    vertical-align: middle;
+  }
+
+  tbody tr:nth-child(even) {
+    background: var(--cat-soft);
+  }
+
+  .pill {
+    display: inline-block;
+    background: #e2e8f0;
+    color: #0f172a;
+    font-family: Consolas, monospace;
+    font-weight: 700;
+    font-size: 0.83rem;
+    padding: 2px 8px;
+    border-radius: 5px;
+  }
+
+  .wire-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: Consolas, monospace;
+    font-weight: 700;
+    font-size: 0.84rem;
+    padding: 2px 8px;
+    border-radius: 5px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+  }
+
+  .swatch {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 1px solid #334155;
+    display: inline-block;
+  }
+
+  @media print {
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+
+    body {
+      background: #ffffff;
+    }
+
+    .no-print,
+    .toolbar {
+      display: none !important;
+    }
+
+    .sheet {
+      max-width: 100%;
+      margin: 0;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .hero,
+    th,
+    .pill,
+    .box-info,
+    .box-danger {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .table-wrap {
+      overflow: visible;
+      border: none;
+    }
+
+    table {
+      min-width: 0;
+      font-size: 0.82rem;
+    }
+
+    tr,
+    .box {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <header class="toolbar no-print">
+    <div>
+      <div class="toolbar-title">مرجع الدليل والعلاقة بين رقم السلك ورقم الفيشة — CAT 980H (JMS)</div>
+      <div class="toolbar-sub">مستند RENR8845-02 ومخطط CAT 980H (JMS) • جاهز للحفظ كملف PDF</div>
+    </div>
+    <button type="button" class="pdf-btn" id="savePdfBtn" onclick="saveAsPdf()">
+      <span>حفظ PDF</span>
+    </button>
+  </header>
+
+  <main class="sheet">
+    <section class="hero">
+      <div class="hero-badge">CATERPILLAR SIS • 980H (JMS) &amp; RENR8845-02</div>
+      <h1>رابط الدليل والعلاقة بين رقم السلك ورقم الفيشة</h1>
+      <p>توضيح مصدر المستند الظاهر في الصورة، والفروق المرجعية للودر CAT 980H (JMS)، وكيفية مطابقة رقم البلف ورقم السلك والفيشة عملياً.</p>
+    </section>
+
+    <div class="content">
+      <h2>1. رابط الدليل الظاهر في الصورة</h2>
+      <div class="box box-info">
+        <p>المستند الظاهر في الصورة هو صفحة من نظام المعلومات الفني لكاتربيلر (Cat SIS) بعنوان <strong>Modulating Valve (Transmission Clutch)</strong> ضمن دليل <em>Systems Operation - Power Train</em> رقم النشرة <strong>RENR8845-02</strong> (الخاص بلودرات 966H و 972H)، ويمكن الوصول إليه عبر الروابط التالية:</p>
+        <ul class="ref-links">
+          <li><a href="https://www.scribd.com/document/399908736/Modulating-Valve-Transmission-Clutch-966" target="_blank" rel="noopener noreferrer">مستند Modulating Valve (Transmission Clutch) - RENR8845-02 على Scribd</a></li>
+          <li><a href="https://www.scribd.com/document/650477786/966H-TRANSMISSION-MODULATIOPN-VALVE" target="_blank" rel="noopener noreferrer">مستند Modulating Valves for Transmission - RENR8845-02 على Scribd</a></li>
+          <li><a href="https://avsmanual.com/i.caterpillar/1100244-modulating-valve-transmission-966h-wheel-loader-and-972h-br-wheel-loader-power-train/" target="_blank" rel="noopener noreferrer">عرض صفحة Modulating Valve على AVS Manual</a></li>
+        </ul>
+      </div>
+
+      <div class="box box-danger">
+        <strong>تنبيه المرجع للمعدة:</strong> الدليل الظاهر في الصورة مخصص لفئة 966H/972H برقم <strong>RENR8845-02</strong>، بينما المرجع الخاص بمعدتك <strong>CAT 980H - JMS</strong> هو المخطط الكهربائي <strong>RENR8682-05</strong> ودليل مجموعة نقل القدرة <strong>RENR8666</strong>.
+      </div>
+
+      <h2>2. العلاقة بين رقم البلف/الكلتش، رقم السلك، ورقم الفيشة</h2>
+      <ul class="bullets">
+        <li>في منظومة التحكم التناسبي بضغط الكلتشات (<strong>ECPC</strong>) في كاتربيلر، لا يوجد "رقم فيشة" منفصل لكل كويل مثل Plug 1 أو Plug 2؛ وإنما تُعرّف كل فيشة <strong>برقم الكلتش/البلف</strong> المرتبط به ميكانيكياً و<strong>برقم السلك</strong> القادم من وحدة التحكم (<strong>Transmission ECM - MID 081</strong>) عبر الفيشة الرئيسية للضفيرة <strong>CONN 4</strong>.</li>
+        <li><strong>الرقم (1 إلى 6) على البلف:</strong> يمثل رقم البلف التناسبي (Clutch Modulating Valve) والكلتش الذي يشغله في الجربوكس.</li>
+        <li><strong>رقم السلك (مثل 751، 752، 754...):</strong> هو رقم الدائرة الكهربائية في مخطط كاتربيلر، ويتصل مباشرة بالطرف الأول (Pin 1) في فيشة الكويل الخاص بذلك الكلتش، بينما يشترك الطرف الثاني (Pin 2) في السلك الأرضي الراجع <strong>975-WH</strong>.</li>
+        <li><strong>الفيشة الرئيسية CONN 4:</strong> هي الفيشة المجمّعة التي تنقل إشارات جميع هذه الأسلاك من ضفيرة الجربوكس إلى ضفيرة الشاسيه وصولاً إلى وحدة التحكم.</li>
+      </ul>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>رقم البلف في المخطط</th>
+              <th>وظيفة الكلتش في الجربوكس</th>
+              <th>رقم ولون سلك الإشارة (فيشة الكويل)</th>
+              <th>سلك الراجع الأرضي المشترك</th>
+            </tr>
+          </thead>
+          <tbody id="mappingBody"></tbody>
+        </table>
+      </div>
+
+      <div class="box box-info">
+        <strong>الخلاصة العملية:</strong> عند توصيل الفيش على الكويلات الستة، <strong>رقم السلك هو الذي يحدد أي فيشة تركب على أي بلف</strong> (مثلاً الفيشة التي تحمل السلك <strong>751-GN</strong> تركب على كويل البلف رقم 1 المسؤول عن الـ Reverse، والفيشة الحاملة للسلك <strong>752-YL</strong> تركب على كويل البلف رقم 2 المسؤول عن الـ Forward).
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const rows = [
+      { valve: "1", clutch: "كلتش الرجوع للخلف (Reverse)", wire: "751-GN", color: "أخضر", hex: "#16a34a", ret: "975-WH (أبيض)" },
+      { valve: "2", clutch: "كلتش التقدم للأمام (Forward)", wire: "752-YL", color: "أصفر", hex: "#eab308", ret: "975-WH (أبيض)" },
+      { valve: "3", clutch: "كلتش الغيار الرابع (Fourth Speed)", wire: "754-BU", color: "أزرق", hex: "#2563eb", ret: "975-WH (أبيض)" },
+      { valve: "4", clutch: "كلتش الغيار الثالث (Third Speed)", wire: "755-OR", color: "برتقالي", hex: "#f97316", ret: "975-WH (أبيض)" },
+      { valve: "5", clutch: "كلتش الغيار الثاني (Second Speed)", wire: "900-PU", color: "بنفسجي", hex: "#9333ea", ret: "975-WH (أبيض)" },
+      { valve: "6", clutch: "كلتش الغيار الأول (First Speed)", wire: "901-WH", color: "أبيض", hex: "#ffffff", ret: "975-WH (أبيض)" }
+    ];
+
+    const tbody = document.getElementById("mappingBody");
+    rows.forEach((r) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><strong>${r.valve}</strong></td>
+        <td>${r.clutch}</td>
+        <td>
+          <span class="wire-chip">
+            <span class="swatch" style="background:${r.hex}"></span>
+            <span>${r.wire} (${r.color})</span>
+          </span>
+        </td>
+        <td><span class="pill">${r.ret}</span></td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    function saveAsPdf() {
+      const originalTitle = document.title;
+      document.title = "CAT_980H_Wire_Connector_Reference";
+      window.print();
+      setTimeout(() => {
+        document.title = originalTitle;
+      }, 400);
+    }
+  </script>
+</body>
+</html>
